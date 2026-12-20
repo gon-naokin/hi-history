@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14402f">
+<title>HI盃の歴史</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- カップの絵（あちこちで使い回す） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sv" x1="0" x2="1">
+      <stop offset="0" stop-color="#8e979d"/><stop offset=".28" stop-color="#f4f6f7"/>
+      <stop offset=".55" stop-color="#b6bdc2"/><stop offset=".8" stop-color="#eef1f2"/><stop offset="1" stop-color="#8b9399"/>
+    </linearGradient>
+    <linearGradient id="wd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a4029"/><stop offset="1" stop-color="#2a1d13"/></linearGradient>
+    <symbol id="cupSym" viewBox="0 0 120 140">
+      <path d="M33 24c-17-3-26 6-24 19 2 14 15 22 29 21" fill="none" stroke="url(#sv)" stroke-width="5.500" stroke-linecap="round"/>
+      <path d="M87 24c17-3 26 6 24 19-2 14-15 22-29 21" fill="none" stroke="url(#sv)" stroke-width="5.500" stroke-linecap="round"/>
+      <path d="M27 13h66c0 36-9 62-33 66-24-4-33-30-33-66z" fill="url(#sv)"/>
+      <path d="M38 23c1 20 5 35 13 45" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="60" cy="13" rx="33" ry="5.500" fill="#eef1f2" stroke="#8b9399" stroke-width="1"/>
+      <ellipse cx="60" cy="13.500" rx="27" ry="3.200" fill="#8b9399" opacity=".5"/>
+      <path d="M54 78h12v15c0 6 9 9 13 12H41c4-3 13-6 13-12z" fill="url(#sv)"/>
+      <ellipse cx="60" cy="82" rx="9" ry="3.500" fill="url(#sv)" stroke="#8b9399" stroke-width=".6"/>
+      <rect x="35" y="105" width="50" height="8" rx="2" fill="url(#sv)"/>
+      <path d="M27 113h66l3 17H24z" fill="url(#wd)"/>
+      <rect x="47" y="118" width="26" height="7" rx="1" fill="#d9b85c"/>
+      <text x="60" y="50" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="19" font-style="italic" fill="#4b545a">H.I.</text>
+    </symbol>
+    <symbol id="cupPlainSym" viewBox="0 0 120 140">
+      <path d="M33 24c-17-3-26 6-24 19 2 14 15 22 29 21" fill="none" stroke="url(#sv)" stroke-width="5.500" stroke-linecap="round"/>
+      <path d="M87 24c17-3 26 6 24 19-2 14-15 22-29 21" fill="none" stroke="url(#sv)" stroke-width="5.500" stroke-linecap="round"/>
+      <path d="M27 13h66c0 36-9 62-33 66-24-4-33-30-33-66z" fill="url(#sv)"/>
+      <path d="M38 23c1 20 5 35 13 45" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="60" cy="13" rx="33" ry="5.500" fill="#eef1f2" stroke="#8b9399" stroke-width="1"/>
+      <ellipse cx="60" cy="13.500" rx="27" ry="3.200" fill="#8b9399" opacity=".5"/>
+      <path d="M54 78h12v15c0 6 9 9 13 12H41c4-3 13-6 13-12z" fill="url(#sv)"/>
+      <ellipse cx="60" cy="82" rx="9" ry="3.500" fill="url(#sv)" stroke="#8b9399" stroke-width=".6"/>
+      <rect x="35" y="105" width="50" height="8" rx="2" fill="url(#sv)"/>
+      <path d="M27 113h66l3 17H24z" fill="url(#wd)"/>
+      <rect x="47" y="118" width="26" height="7" rx="1" fill="#d9b85c"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="app">
+
+  <!-- ホーム -->
+  <main class="view" id="view-home">
+    <header class="hero">
+      <div class="hero-emblem"><span id="heroEmblem"></span><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i></div>
+      <p class="kicker">1922 — 2026</p>
+      <h1>HI盃の歴史</h1>
+      <p class="hero-lead">ロンドンから届いた一つの銀のカップ。その100年を、7つの物語でたどりましょう。</p>
+      <svg class="hero-court" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 45.500h400M-20 46L150 0M420 46L250 0M200 0v46M62 20h276" fill="none" stroke="#f5efdf" stroke-width="1.500" opacity=".22"/></svg>
+    </header>
+
+    <section class="section shelf-wrap" aria-label="あなたのカップ棚">
+      <div class="card shelf-card" id="shelfCard"></div>
+    </section>
+
+    <section class="section">
+      <h2>今日の話のタネ</h2>
+      <p class="lead">会場で、だれかに話してみてください。</p>
+      <div class="tane">
+        <p class="tane-text" id="taneText" aria-live="polite"></p>
+        <div class="tane-btns">
+          <button class="link-btn" id="taneNext">別の話を見る</button>
+          <button class="link-btn" id="taneShare">だれかに送る</button>
+          <button class="link-btn" id="taneMore">くわしく読む</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>あなたとHI盃</h2>
+      <div class="tiles" id="youTiles"></div>
+    </section>
+
+    <section class="section">
+      <h2>あそぶ</h2>
+      <div class="tiles" id="playTiles"></div>
+    </section>
+
+    <section class="section">
+      <h2>しらべる</h2>
+      <div class="tiles" id="refTiles"></div>
+    </section>
+
+    <p class="foot">このページは、三菱庭球同好会の公開資料（ホームページ・年表・大会プログラム）をもとにまとめたものです。<br>
+      <a href="https://www.all-mitsubishi-tennis.com/" target="_blank" rel="noopener">三菱庭球同好会 ホームページ</a><br>
+      集めたカップや入れた数字は、この端末の中にだけ保存されます。
+      <button class="link-btn" id="resetBtn" style="font-size:12.5px">記録を消す</button></p>
+  </main>
+
+  <!-- 物語 -->
+  <main class="view" id="view-story">
+    <div id="storyList">
+      <header class="page-head band">
+        <svg class="band-mark" viewBox="0 0 120 140" aria-hidden="true"><use href="#cupSym"/></svg>
+        <p class="kicker">STORY</p>
+        <h1>7つの物語</h1>
+        <p class="sub">1話は2分ほど。読んで1問に答えると、カップが1つ手に入ります。</p>
+      </header>
+      <section class="section"><div class="chapters" id="chapters"></div></section>
+    </div>
+    <div id="storyReader" hidden></div>
+  </main>
+
+  <!-- あなたとHI盃 -->
+  <main class="view" id="view-you">
+    <header class="page-head band">
+      <svg class="band-mark" viewBox="0 0 120 140" aria-hidden="true"><use href="#cupSym"/></svg>
+      <p class="kicker">YOU AND THE CUP</p>
+      <h1>あなたとHI盃</h1>
+      <p class="sub">年を入れると、その年の HI盃が分かります。</p>
+    </header>
+
+    <section class="section" id="sec-year">
+      <h2>あなたの年の HI盃</h2>
+      <div class="card form">
+        <div class="seg" role="tablist" aria-label="どの年を入れるか" id="kindSeg">
+          <button role="tab" data-kind="birth" aria-selected="true">生まれた年</button>
+          <button role="tab" data-kind="join" aria-selected="false">入社した年</button>
+        </div>
+        <label for="yearIn" id="yearLabel">生まれた年を、西暦で入れてください</label>
+        <div class="in-row">
+          <input id="yearIn" type="number" inputmode="numeric" min="1900" max="2026" placeholder="1985" autocomplete="off">
+          <span class="unit">年</span>
+          <button class="cta" id="yearGo">見る</button>
+        </div>
+        <p class="err" id="yearErr" role="alert"></p>
+      </div>
+      <div id="yearOut" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="sec-age">
+      <h2>才トーナメント 出場チェック</h2>
+      <p class="lead">120才・140才トーナメントは、ペアの年齢を足した数で出られる種目です。</p>
+      <div class="card form">
+        <div class="pair">
+          <div><label for="age1" style="margin-top:0">あなたの年齢</label><div class="in-row"><input id="age1" type="number" inputmode="numeric" min="15" max="110" placeholder="58" autocomplete="off"><span class="unit">才</span></div></div>
+          <div><label for="age2" style="margin-top:0">パートナーの年齢</label><div class="in-row"><input id="age2" type="number" inputmode="numeric" min="15" max="110" placeholder="63" autocomplete="off"><span class="unit">才</span></div></div>
+        </div>
+        <p class="err" id="ageErr" role="alert"></p>
+        <div class="btns"><button class="cta" id="ageGo">チェックする</button></div>
+      </div>
+      <div id="ageOut" aria-live="polite"></div>
+    </section>
+    <p class="note pad">入れた数字は、この端末の中にだけ保存されます。どこにも送られません。</p>
+  </main>
+
+  <!-- あそぶ -->
+  <main class="view" id="view-play">
+    <div id="playMenu">
+      <header class="page-head band">
+        <svg class="band-mark" viewBox="0 0 120 140" aria-hidden="true"><use href="#cupSym"/></svg>
+        <p class="kicker">PLAY</p>
+        <h1>あそぶ</h1>
+        <p class="sub">4つのゲームで、歴史にふれながら遊べます。</p>
+      </header>
+      <section class="section"><div class="tiles" id="playTiles2"></div></section>
+    </div>
+    <div id="playGame" hidden>
+      <a class="back" href="#play">‹ あそぶの一覧</a>
+      <header class="page-head" style="padding-top:8px"><h1 id="gameTitle"></h1></header>
+      <div class="game" id="gameBody"></div>
+    </div>
+  </main>
+
+  <!-- 認定証 -->
+  <main class="view" id="view-cert">
+    <a class="back" href="#home">‹ はじめに</a>
+    <header class="page-head" style="padding-top:8px">
+      <p class="kicker">CERTIFICATE</p>
+      <h1>ものしり認定証</h1>
+    </header>
+    <section class="section" id="certBody"></section>
+  </main>
+
+  <!-- しらべる -->
+  <main class="view" id="view-ref">
+    <header class="page-head band">
+      <svg class="band-mark" viewBox="0 0 120 140" aria-hidden="true"><use href="#cupSym"/></svg>
+      <p class="kicker">LIBRARY</p>
+      <h1>しらべる</h1>
+    </header>
+    <div class="ref-seg">
+      <nav class="seg" aria-label="しらべる内容">
+        <a href="#ref-timeline" data-sub="timeline">年表</a>
+        <a href="#ref-person" data-sub="person">彦彌太様</a>
+        <a href="#ref-event" data-sub="event">大会</a>
+        <a href="#ref-cups" data-sub="cups">カップ</a>
+      </nav>
+    </div>
+
+    <div id="refTimeline" class="ref-panel">
+      <div class="filters">
+        <div class="chips" id="eraChips" role="group" aria-label="時代でしぼる"></div>
+        <label class="switch"><input type="checkbox" id="keyOnly"> 大事なできごとだけ見る</label>
+      </div>
+      <div class="timeline" id="tlBody" aria-live="polite"></div>
+    </div>
+
+    <div id="refPerson" class="ref-panel" hidden>
+      <div class="profile">
+        <div class="profile-top">
+          <div class="monogram" aria-hidden="true">H.I.</div>
+          <div>
+            <h2>岩崎 彦彌太 様</h2>
+            <p>いわさき ひこやた　1895–1967</p>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>生まれ</dt><dd>1895年（明治28年）9月15日。東京・駒込の岩崎久彌邸（現在の六義園）で生まれ、湯島の本邸で育つ</dd></div>
+          <div><dt>家</dt><dd>三菱の創業者・岩崎彌太郎の孫。父は三代社長の岩崎久彌</dd></div>
+          <div><dt>ご家族</dt><dd>夫人は操子様。長男は寛彌様（夫人は美智子様）</dd></div>
+          <div><dt>逝去</dt><dd>1967年（昭和42年）9月8日、72歳。その年の大会は「岩崎彦彌太様追悼大会」となった</dd></div>
+        </dl>
+      </div>
+      <section class="section">
+        <h2>あゆみ</h2>
+        <div class="seg" role="tablist" aria-label="あゆみの切り替え" style="margin-bottom:8px">
+          <button role="tab" id="segCareer" aria-selected="true" aria-controls="lifeList">経歴</button>
+          <button role="tab" id="segTennis" aria-selected="false" aria-controls="lifeList">テニス選手として</button>
+        </div>
+        <ol class="tl" id="lifeList" role="tabpanel"></ol>
+      </section>
+      <section class="section" id="sec-heart">
+        <h2>人柄</h2>
+        <p class="lead">長男・寛彌様が、復活50周年の記念誌『三菱庭球の歩み』（2001年）で語った思い出から。</p>
+        <div class="quotes">
+          <p class="quote big">趣味の中心はテニス。なかでも HIカップを一番喜んでいた。</p>
+          <p class="quote">実業家というより、どっしり構えて多くの趣味を楽しむ人でした。テニス・馬・鉄砲・金魚・盆栽などを、戦後の公職追放の後も変わらず続けました。</p>
+          <p class="quote">自宅のテニスコートには、若い人たちが毎日のように来ていました。夜は会社帰りの人も加わって、宴会になったそうです。テニス仲間と一番仲が良かった、と語られています。</p>
+          <p class="quote">馬が好きだった彦彌太様は、「テニスで良い馬とは、強いパートナーのこと」と言っていたそうです。</p>
+          <p class="quote">寛彌様ご自身は、「HIカップは一流の選手が中心にいて、その上に同好会がある。厳格さとアマチュアの基本を大事に運営してほしい」と述べています。</p>
+        </div>
+        <p class="note">言葉は、記念誌の内容を短くまとめたものです。</p>
+      </section>
+    </div>
+
+    <div id="refCups" class="ref-panel" hidden>
+      <section class="section">
+        <h2>カップのうつりかわり</h2>
+        <p class="lead">大会には7つの種目があり、それぞれにカップや優勝旗があります。いつ生まれ、どう受け継がれてきたかを、1つずつたどれます。</p>
+        <div class="gantt" id="cupChart" role="group" aria-label="カップごとの、生まれた年から今までの長さ"></div>
+        <p class="note">名前を押すと、そのカップの歴史が開きます。</p>
+      </section>
+      <section class="section">
+        <h2>カップごとの歴史</h2>
+        <div class="cup-list" id="cupList"></div>
+        <p class="note">カップと優勝旗の絵はイメージです。実物の形とは異なります。</p>
+      </section>
+    </div>
+
+    <div id="refEvent" class="ref-panel" hidden>
+      <section class="section" id="sec-spirit">
+        <h2>二つの大会精神</h2>
+        <div class="spirit">
+          <div class="card">
+            <p class="en"><b>H</b>orizontal <b>I</b>ntegration</p>
+            <h3>HI精神（横の統合連絡）</h3>
+            <p>1961年の復活10周年記念大会で、間四郎氏（電機）が「HI は岩崎様のイニシャルであると同時に、Horizontal Integration にも通じる」と挨拶しました。会社や立場の垣根を越えた、横のつながりと連携を表す言葉です。</p>
+            <p>戦後の財閥解体で、三菱各社の横の連絡は一度断たれました。HI盃は、そうした中で復活した大会です。</p>
+          </div>
+          <div class="card">
+            <p class="en"><b>F</b>air <b>P</b>lay</p>
+            <h3>フェアプレー（処事光明）</h3>
+            <p>三菱の三綱領の一つ「処事光明」は、フェアプレーに徹すること。これがもう一つの大会精神です。</p>
+            <p>この二つの精神が、会社と世代を超えて交流してきた大会の根底にあります。</p>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="sec-events">
+        <h2>7つの種目とカップ</h2>
+        <p class="lead">始まった順に並べています。岩崎家の3代が、カップを贈っています。</p>
+        <div class="events" id="events"></div>
+        <div class="btns"><a class="cta ghost" href="#ref-cups">カップごとの歴史を見る</a></div>
+      </section>
+      <section class="section" id="sec-family">
+        <h2>岩崎家とカップ</h2>
+        <div class="family">
+          <p class="gen">HI盃の創設者とご夫人</p>
+          <div class="card"><p class="rel">創設者</p><h3>彦彌太様</h3><p>HI盃（1922年）<br>100才トーナメント（1952年）</p></div>
+          <div class="card"><p class="rel">彦彌太様の夫人</p><h3>操子様</h3><p>女子ダブルス（1972年）</p></div>
+          <p class="gen">ご長男とご夫人</p>
+          <div class="card"><p class="rel">彦彌太様の長男</p><h3>寛彌様</h3><p>130才トーナメント（1983年。現在の140才）</p></div>
+          <div class="card"><p class="rel">寛彌様の夫人</p><h3>美智子様</h3><p>女子シングルス（2014年）</p></div>
+        </div>
+      </section>
+      <section class="section" id="sec-venues">
+        <h2>会場のうつりかわり</h2>
+        <ul class="rows" id="venues"></ul>
+      </section>
+      <section class="section" id="sec-players">
+        <h2>記録に残る選手</h2>
+        <ul class="rows people" id="players"></ul>
+      </section>
+      <section class="section" id="sec-run">
+        <h2>大会の運営</h2>
+        <div class="card">
+          <p>大会を運営するのは「三菱庭球同好会」。1922年、カップの寄贈を受けた打合会で生まれました。</p>
+          <p>いまは、幹事会社が2〜3社の組で持ち回りを務めています。2026年の幹事会社は、三菱ケミカルグループと三菱ガス化学です。</p>
+          <p>参加会社は25社。関東・関西・中京・九州の地区予選を勝ち抜いた選手が、本大会に集まります。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<nav class="nav" aria-label="ページの切り替え">
+  <ul>
+    <li><a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10c0 6-1.500 10-5 10.500C8.500 14 7 10 7 4z"/><path d="M7 6H4.500c0 3 1.200 4.500 3.300 4.800M17 6h2.500c0 3-1.200 4.500-3.300 4.800M12 14.500V18M8.500 20h7M9.500 18h5"/></svg>はじめに</a></li>
+    <li><a href="#story" data-tab="story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg>物語</a></li>
+    <li><a href="#you" data-tab="you"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.600"/><path d="M4.500 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg>あなたと</a></li>
+    <li><a href="#play" data-tab="play"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M5.200 7c3 2 3 8 0 10M18.800 7c-3 2-3 8 0 10"/></svg>あそぶ</a></li>
+    <li><a href="#ref" data-tab="ref"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18"/><circle cx="6" cy="7" r="1.600"/><circle cx="6" cy="13" r="1.600"/><circle cx="6" cy="19" r="1.600"/><path d="M10.500 7H20M10.500 13H18M10.500 19H20"/></svg>しらべる</a></li>
+  </ul>
+</nav>
+
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
